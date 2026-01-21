@@ -100,6 +100,24 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         // Set Item at startup
         navigationView.getMenu().getItem(0).setChecked(true);
 
+        // Example of thread-safe execution with exception handling
+        ExecutorService executorService = Executors.newFixedThreadPool(4);
+        
+        try {
+            executorService.submit(() -> {
+                synchronized (this) {
+                    // Critical section code
+                    System.out.println("Thread-safe operation executed.");
+                }
+            });
+        } catch (Exception e) {
+            // Log and handle exceptions
+            System.err.println("Error occurred: " + e.getMessage());
+            e.printStackTrace();
+        } finally {
+            executorService.shutdown();
+        }
+
         mApp = (EasyTravelApplication) this.getApplication();
 
         // Set Search Fragment
